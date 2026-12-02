@@ -15,8 +15,9 @@ int main() {
         dstr_append(input, line);
     }
 
-    int freq_count[1005];
-    memset(freq_count, 0, 1005 * sizeof(int));
+    const int MAX_SIZE = 1005;
+    int freq_count[MAX_SIZE];
+    memset(freq_count, 0, MAX_SIZE * sizeof(int));
 
     char* token = strtok(input->value, "\n");
     while (token != NULL) {
@@ -29,7 +30,7 @@ int main() {
     for (int _=0; _<3; _++) {
         int max = INT_MIN;
         int max_i = 0;
-        for (int i=0; i<1005; i++) {
+        for (int i=0; i<MAX_SIZE; i++) {
             if (freq_count[i] > max) {
                 max = freq_count[i];
                 max_i = i;
