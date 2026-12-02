@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../lib/dstr.c"
+#include "../lib/dstr.h"
 
 int main() {
     char *line = NULL;

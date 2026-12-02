@@ -12,10 +12,6 @@ typedef struct DStr {
 } dstr_t;
 
 dstr_t* dstr_new(size_t capacity) {
-    if (capacity < 0) {
-        return NULL;
-    }
-
     dstr_t* result = malloc(sizeof(dstr_t));
 
     size_t actual_cap = capacity + 1;

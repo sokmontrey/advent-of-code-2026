@@ -9,4 +9,4 @@ else
     input_filename="input.txt"
 fi
 
-gcc "./$day/$part.c" && ./a.out < ./$day/$input_filename
+gcc -Wall -Wextra "./$day/$part.c" && ./a.out < ./$day/$input_filename
