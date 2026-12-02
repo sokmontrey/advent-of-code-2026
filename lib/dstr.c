@@ -12,10 +12,10 @@ typedef struct DStr {
 } dstr_t;
 
 dstr_t* dstr_new(size_t capacity) {
-    dstr_t* result = malloc(sizeof(dstr_t));
+    dstr_t* result = (dstr_t*)malloc(sizeof(dstr_t));
 
     size_t actual_cap = capacity + 1;
-    char* value = malloc(sizeof(char) * actual_cap);
+    char* value = (char*)malloc(sizeof(char) * actual_cap);
     if (value == NULL) {
         return NULL;
     }
@@ -72,7 +72,7 @@ bool dstr_append(dstr_t* ds, const char* str) {
             new_cap = required_len;
         }
 
-        char* new_value = realloc(ds->value, new_cap);
+        char* new_value = (char*)realloc(ds->value, new_cap);
         if (!new_value) {
             return false;
         }
@@ -88,4 +88,8 @@ bool dstr_append(dstr_t* ds, const char* str) {
 
 const char* dstr_get_string(dstr_t* ds) {
     return ds ? ds->value : NULL;
+}
+
+size_t dstr_length(dstr_t* ds) {
+    return ds->length;
 }
