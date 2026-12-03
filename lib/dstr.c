@@ -1,3 +1,6 @@
+#ifndef DSTR_C_
+#define DSTR_C_
+
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -93,3 +96,5 @@ const char* dstr_get_string(dstr_t* ds) {
 size_t dstr_length(dstr_t* ds) {
     return ds->length;
 }
+
+#endif /* ifndef DSTR_C_ */
